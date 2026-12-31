@@ -49,6 +49,7 @@ let character = null;
 let page = 0;
 let storyStep = 0;
 let music = null;
+let pageAnimating = false;
 
 const story = [
   ["<NAME>", "А можно загадать подарок?"],
@@ -192,8 +193,19 @@ function showMemory() {
 
 $("#next-page").addEventListener("click", () => {
   if (page < memories.length - 1) {
-    page += 1;
-    showMemory();
+    if (pageAnimating) return;
+    pageAnimating = true;
+    const frame = $(".album-image-wrap");
+    const turn = frame.animate([
+      { transform: "perspective(900px) rotateY(0deg)", filter: "brightness(1)" },
+      { transform: "perspective(900px) rotateY(-78deg)", filter: "brightness(.55)", offset: 0.48 },
+      { transform: "perspective(900px) rotateY(0deg)", filter: "brightness(1)" }
+    ], { duration: reducedMotion ? 1 : 720, easing: "ease-in-out" });
+    window.setTimeout(() => {
+      page += 1;
+      showMemory();
+    }, reducedMotion ? 0 : 350);
+    turn.finished.finally(() => { pageAnimating = false; });
     return;
   }
   $("#book-caption").classList.add("hidden");
@@ -254,7 +266,7 @@ $("#send-wish").addEventListener("click", async () => {
   button.textContent = "Отправляем…";
   try {
     await animateLetterFlight();
-    const response = await fetch("/api/wish", {
+    const response = await fetch("./api/wish", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: character.name, wish: text })
@@ -262,7 +274,9 @@ $("#send-wish").addEventListener("click", async () => {
     if (!response.ok) {
       throw new Error(response.status === 503
         ? "Отправка пока не настроена. Попроси Santa-Lord добавить настройки Telegram."
-        : "Не удалось отправить письмо. Проверь подключение и попробуй снова.");
+        : [404, 405, 501].includes(response.status)
+          ? "Этот сайт опубликован на GitHub Pages — он не поддерживает серверную отправку писем. Для писем в Telegram нужна публикация через Vercel."
+          : "Не удалось отправить письмо. Проверь подключение и попробуй снова.");
     }
     $("#wish-controls").classList.add("hidden");
     closeDialogue();
@@ -336,26 +350,32 @@ function startMusic() {
   try {
     const context = new window.AudioContext();
     const gain = context.createGain();
-    gain.gain.value = 0.045;
+    gain.gain.value = 0.12;
     gain.connect(context.destination);
-    const notes = [659.25, 783.99, 987.77, 783.99, 698.46, 880, 1046.5, 880, 587.33, 698.46, 880, 698.46];
+    const notes = [659.25, 783.99, 987.77, 783.99, 698.46, 880, 1046.5, 880, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 659.25];
+    const bassNotes = [261.63, 220, 196, 220];
     let noteIndex = 0;
-    const playNote = () => {
+    const playTone = (frequency, duration, volume, type) => {
       const oscillator = context.createOscillator();
       const envelope = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = notes[noteIndex % notes.length];
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
       envelope.gain.setValueAtTime(0.0001, context.currentTime);
-      envelope.gain.exponentialRampToValueAtTime(0.42, context.currentTime + 0.025);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.48);
+      envelope.gain.exponentialRampToValueAtTime(volume, context.currentTime + 0.04);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
       oscillator.connect(envelope);
       envelope.connect(gain);
       oscillator.start();
-      oscillator.stop(context.currentTime + 0.5);
+      oscillator.stop(context.currentTime + duration + 0.02);
+    };
+    const playMeasure = () => {
+      playTone(notes[noteIndex % notes.length], 0.62, 0.48, "sine");
+      playTone(notes[noteIndex % notes.length] * 2, 0.38, 0.1, "sine");
+      if (noteIndex % 4 === 0) playTone(bassNotes[(noteIndex / 4) % bassNotes.length], 1.65, 0.28, "triangle");
       noteIndex += 1;
     };
-    playNote();
-    const timer = window.setInterval(playNote, 520);
+    playMeasure();
+    const timer = window.setInterval(playMeasure, 560);
     music = { context, gain, timer, resume: () => context.resume(), stop: () => context.suspend() };
     $("#music-toggle").setAttribute("aria-pressed", "true");
     $("#music-label").textContent = "Выключить музыку";
