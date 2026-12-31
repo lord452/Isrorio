@@ -66,7 +66,7 @@
         <div class="forest-path"></div>
         <div class="santa-approach">
           <img id="santa-portrait" src="https://i.postimg.cc/br6QDbGJ/neuroproton-2026-12-31-2.jpg" alt="Santa-Lord идёт навстречу по зимней тропинке">
-          <div id="santa-fallback" class="santa-fallback hidden" aria-hidden="true">SL<span>Santa-Lord</span></div>
+          <img id="santa-fallback" class="santa-fallback hidden" src="./assets/santa-lord.svg" alt="Рисованный портрет Santa-Lord">
         </div>
         <p class="scene-label">ГДЕ-ТО В СЕВЕРНОМ ЛЕСУ</p>
       </section>
@@ -87,7 +87,7 @@
           <div class="album-top"><span>НАШИ ИСТОРИИ</span><span id="page-count">01 / 06</span></div>
           <div class="album-image-wrap">
             <img id="memory-image" class="memory-image" alt="Фотография из воспоминаний" hidden>
-            <div id="memory-placeholder" class="memory-placeholder" aria-hidden="true"><span>✧</span><i>здесь живёт<br>наше воспоминание</i></div>
+            <div id="memory-placeholder" class="memory-placeholder" data-page="1" aria-hidden="true"><span>✧</span><i>здесь живёт<br>наше воспоминание</i></div>
           </div>
           <div class="album-bottom"><span>ЗИМА, КОТОРАЯ НАС СБЛИЗИЛА</span><span>❄</span></div>
         </div>
@@ -130,6 +130,7 @@
         <p class="privacy-note">Желание отправится Santa-Lord в Telegram. Не указывай пароли и личные данные.</p>
         <button id="send-wish" class="button button--gold" type="button">Готово <span>✉</span></button>
         <p id="wish-error" class="form-error" role="alert"></p>
+        <button id="continue-without-sending" class="button button--light hidden" type="button">Продолжить к пожеланию <span>→</span></button>
       </div>
 
       <section id="personal-wish" class="personal-wish screen hidden" aria-live="polite">

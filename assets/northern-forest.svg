@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101b33"/>
+      <stop offset=".52" stop-color="#34495a"/>
+      <stop offset="1" stop-color="#17272e"/>
+    </linearGradient>
+    <radialGradient id="moon">
+      <stop stop-color="#fff5d8"/>
+      <stop offset=".6" stop-color="#efe4bf"/>
+      <stop offset="1" stop-color="#efe4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora" x2="1" y2="1">
+      <stop stop-color="#87bdad" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#a0d4c2" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#aec8c7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="path" x2="0" y2="1">
+      <stop stop-color="#e4dfc8" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#c5c6b6" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#a8b2a9" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".8" y2="1">
+      <stop stop-color="#263d40"/>
+      <stop offset="1" stop-color="#102326"/>
+    </linearGradient>
+    <linearGradient id="pineFar" x2="0" y2="1">
+      <stop stop-color="#344b50"/>
+      <stop offset="1" stop-color="#20353b"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+    <g id="tree">
+      <path d="M0 0 105 170H65l130 194H120l175 264H0z" fill="url(#pine)"/>
+      <path d="M0 152 34 202 0 196M0 326l55 70-55-20M0 526l93 92-93-29" fill="none" stroke="#92a69a" stroke-opacity=".35" stroke-width="8"/>
+      <path d="M0 264h-74l116-178H8l89-135" fill="url(#pine)"/>
+      <path d="M-34 201h-40l44-67M-51 355h-52l69-103" fill="none" stroke="#819b91" stroke-opacity=".27" stroke-width="6"/>
+      <path d="M-4 565h12v85H-4z" fill="#332d29"/>
+      <g fill="#e7e4d7" opacity=".8">
+        <path d="m-56 339 23 5 17 20-34-5z"/>
+        <path d="m33 386 30 3 19 24-37-4z"/>
+        <path d="m-67 487 38 6 22 22-44-5z"/>
+        <path d="m77 534 45 4 22 24-50-5z"/>
+      </g>
+    </g>
+    <pattern id="stars" width="211" height="167" patternUnits="userSpaceOnUse">
+      <circle cx="23" cy="27" r="1.5" fill="#fff5dc" opacity=".7"/>
+      <circle cx="119" cy="73" r="1" fill="#fff" opacity=".6"/>
+      <circle cx="179" cy="20" r="1.3" fill="#fff5dc" opacity=".48"/>
+      <circle cx="71" cy="139" r="1" fill="#fff" opacity=".55"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#stars)" d="M0 0h1600v640H0z"/>
+  <path d="M0 156C260 11 413 262 704 106s509-48 896 31v284c-337-55-501 26-773-58S294 414 0 322z" fill="url(#aurora)" filter="url(#soft)"/>
+  <circle cx="1160" cy="202" r="116" fill="url(#moon)"/>
+  <circle cx="1160" cy="202" r="38" fill="#f3e8c5"/>
+  <path d="M0 616 72 539l67 90 55-162 85 155 95-199 95 190 66-131 73 148 105-224 115 205 84-160 96 181 92-220 102 197 79-153 84 164V1000H0z" fill="url(#pineFar)" opacity=".84"/>
+  <path d="M0 719 78 607l62 93 86-188 99 191 72-119 96 142 86-216 111 195 76-128 89 139 87-199 109 197 77-122 102 160 76-147 106 174V1000H0z" fill="#1c3438"/>
+  <path d="M0 751 86 607l71 104 70-159 91 183 89-99 81 129 77-204 119 189 82-105 91 138 92-172 90 157 89-105 88 164 93-139 90 141v171H0z" fill="#14292e"/>
+  <path d="M676 1000c52-191 92-276 154-376 61-99 97-133 121-174 16 54 62 110 112 202 65 119 104 225 145 348H676z" fill="url(#path)"/>
+  <path d="M716 1000c44-141 93-239 157-338 28-43 50-76 78-111 2 62 39 114 83 189 49 84 84 165 114 260H716z" fill="#d5d0ba" opacity=".12"/>
+  <use href="#tree" transform="translate(143 350) scale(1.05)"/>
+  <use href="#tree" transform="translate(1510 362) scale(1.13)"/>
+  <use href="#tree" transform="translate(372 475) scale(.66)"/>
+  <use href="#tree" transform="translate(1312 492) scale(.7)"/>
+  <path d="M0 847c196-69 334-20 485 30s264 35 401-28c173-80 413-65 714 31v120H0z" fill="#d9ded3" opacity=".18"/>
+  <path d="M0 915c204-50 348 22 534 38 184 15 303-68 490-59 189 9 349 81 576 58v48H0z" fill="#e9e9df" opacity=".16"/>
+</svg>

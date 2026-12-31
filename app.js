@@ -64,6 +64,10 @@ $("#santa-portrait").addEventListener("error", () => {
   $("#santa-fallback").classList.remove("hidden");
 }, { once: true });
 
+$("#factory-santa img").addEventListener("error", () => {
+  $("#factory-santa").classList.add("factory-santa--fallback");
+}, { once: true });
+
 $("#letter-santa img").addEventListener("error", () => {
   $("#letter-santa").classList.add("letter-recipient--fallback");
 }, { once: true });
@@ -172,6 +176,7 @@ function revealBook() {
 function showMemory() {
   const memory = memories[page];
   const image = $("#memory-image");
+  $("#memory-placeholder").dataset.page = String(page + 1);
   $("#page-count").textContent = `${String(page + 1).padStart(2, "0")} / 06`;
   $("#memory-text").textContent = memory.text;
   image.onerror = () => {
@@ -279,21 +284,34 @@ $("#send-wish").addEventListener("click", async () => {
           : "Не удалось отправить письмо. Проверь подключение и попробуй снова.");
     }
     $("#wish-controls").classList.add("hidden");
+    $("#continue-without-sending").classList.add("hidden");
     closeDialogue();
     say("Santa-Lord", "Молодец, а теперь посмотри пожелания от Султана!", [{
       label: "Посмотреть послание",
       primary: true,
-      run: () => {
-        closeDialogue();
-        flashTransition(() => showPersonalWish());
-      }
+      run: showPersonalWishTransition
     }]);
   } catch (error) {
     $("#wish-error").textContent = error.message || "Не удалось отправить письмо. Попробуй ещё раз.";
     button.disabled = false;
     button.innerHTML = "Готово <span>✉</span>";
+    $("#continue-without-sending").classList.remove("hidden");
   }
 });
+
+$("#continue-without-sending").addEventListener("click", () => {
+  $("#wish-controls").classList.add("hidden");
+  say("Santa-Lord", "Письмо пока не удалось отправить в Telegram, но твоё личное пожелание уже ждёт тебя.", [{
+    label: "Посмотреть послание",
+    primary: true,
+    run: showPersonalWishTransition
+  }]);
+});
+
+function showPersonalWishTransition() {
+  closeDialogue();
+  flashTransition(() => showPersonalWish());
+}
 
 function animateLetterFlight() {
   const paper = $(".paper");
@@ -333,7 +351,9 @@ $("#finish").addEventListener("click", () => {
   $("#wish-input").value = "";
   $("#send-wish").disabled = false;
   $("#send-wish").innerHTML = "Готово <span>✉</span>";
+  $("#wish-error").textContent = "";
   $("#wish-controls").classList.add("hidden");
+  $("#continue-without-sending").classList.add("hidden");
   closeDialogue();
   app.classList.remove("scene--factory");
   app.classList.add("scene--gate");
