@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/wish.js": {
+      "maxDuration": 10
+    }
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172c">
+    <meta name="description" content="Новогоднее путешествие, созданное для друзей.">
+    <title>Северная история — новогоднее путешествие</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="app" class="scene scene--gate">
+      <div class="snow" aria-hidden="true"></div>
+      <div class="ambient ambient--one" aria-hidden="true"></div>
+      <div class="ambient ambient--two" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Северная история">❄ <span>Северная история</span></a>
+        <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false">
+          <span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Включить музыку</span>
+        </button>
+      </header>
+
+      <section id="gate" class="gate screen">
+        <div class="gate-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ЗИМНЯЯ СКАЗКА ДЛЯ СВОИХ</p>
+          <h1>В эту ночь<br>возможно <em>всё.</em></h1>
+          <p class="lead">У каждого друга есть свой ключ к этой истории. Введи его — и отправляйся в путешествие.</p>
+          <form id="code-form" class="code-form">
+            <label for="invite-code">Твой секретный код</label>
+            <div class="input-wrap">
+              <span aria-hidden="true">✦</span>
+              <input id="invite-code" name="code" type="text" autocomplete="off" placeholder="Например, зимний_код" required>
+              <button type="submit" class="round-submit" aria-label="Войти">→</button>
+            </div>
+            <p id="code-error" class="form-error" role="alert"></p>
+          </form>
+          <div class="gate-note"><span class="tiny-star">✧</span> Тихая музыка и хорошие воспоминания уже ждут тебя</div>
+        </div>
+        <div class="gate-art" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="gate-tree gate-tree--back"></div>
+          <div class="gate-tree gate-tree--left"></div>
+          <div class="gate-tree gate-tree--right"></div>
+          <div class="gate-cabin"><span>✦</span></div>
+          <div class="gate-path"></div>
+          <div class="art-caption">на краю зимнего леса</div>
+        </div>
+      </section>
+
+      <section id="welcome" class="welcome screen hidden" aria-live="polite">
+        <span class="welcome-star">✧</span>
+        <p class="eyebrow">ОДНА ИСТОРИЯ — ДЛЯ ТЕБЯ</p>
+        <h2>Привет, <span id="welcome-name"></span>.<br><em>Это лично для тебя.</em></h2>
+        <button id="begin-trip" class="button button--gold" type="button">Начать путешествие <span>→</span></button>
+      </section>
+
+      <section id="forest" class="forest screen hidden" aria-label="Зимний лес">
+        <div class="forest-sky"></div>
+        <div class="forest-moon"></div>
+        <div class="forest-tree forest-tree--1"></div>
+        <div class="forest-tree forest-tree--2"></div>
+        <div class="forest-tree forest-tree--3"></div>
+        <div class="forest-tree forest-tree--4"></div>
+        <div class="forest-path"></div>
+        <div class="santa-approach">
+          <img id="santa-portrait" src="https://i.postimg.cc/br6QDbGJ/neuroproton-2026-12-31-2.jpg" alt="Santa-Lord идёт навстречу по зимней тропинке">
+          <div id="santa-fallback" class="santa-fallback hidden" aria-hidden="true">SL<span>Santa-Lord</span></div>
+        </div>
+        <p class="scene-label">ГДЕ-ТО В СЕВЕРНОМ ЛЕСУ</p>
+      </section>
+
+      <section id="factory" class="factory screen hidden" aria-label="Новогодняя фабрика">
+        <div class="factory-window"><div class="window-moon"></div><span>✦</span></div>
+        <div class="factory-shelves"><i></i><i></i><i></i></div>
+        <div class="gift gift--one">✦</div><div class="gift gift--two">✧</div><div class="gift gift--three">✦</div>
+        <div class="workbench"><div class="bench-book"></div><div class="bench-lamp"></div></div>
+        <div id="factory-santa" class="factory-santa"><img src="https://i.postimg.cc/br6QDbGJ/neuroproton-2026-12-31-2.jpg" alt="Santa-Lord в своей мастерской"></div>
+        <p class="scene-label">МАСТЕРСКАЯ САНТЫ</p>
+        <div id="book-title" class="book-title hidden">Инвалиды</div>
+      </section>
+
+      <section id="book-scene" class="book-scene screen hidden" aria-label="Альбом воспоминаний">
+        <div class="book-glow"></div>
+        <div class="album">
+          <div class="album-top"><span>НАШИ ИСТОРИИ</span><span id="page-count">01 / 06</span></div>
+          <div class="album-image-wrap">
+            <img id="memory-image" class="memory-image" alt="Фотография из воспоминаний" hidden>
+            <div id="memory-placeholder" class="memory-placeholder" aria-hidden="true"><span>✧</span><i>здесь живёт<br>наше воспоминание</i></div>
+          </div>
+          <div class="album-bottom"><span>ЗИМА, КОТОРАЯ НАС СБЛИЗИЛА</span><span>❄</span></div>
+        </div>
+        <p class="scene-label">АЛЬБОМ НАШИХ ВОСПОМИНАНИЙ</p>
+      </section>
+
+      <section id="typewriter-scene" class="typewriter-scene screen hidden" aria-label="Напиши своё желание">
+        <div class="workshop-glow"></div>
+        <div id="letter-santa" class="letter-recipient">
+          <img src="https://i.postimg.cc/br6QDbGJ/neuroproton-2026-12-31-2.jpg" alt="">
+          <span>Santa-Lord</span>
+          <i aria-hidden="true"></i>
+        </div>
+        <div class="typewriter-desk">
+          <div class="paper"><div class="paper-edge"></div><textarea id="wish-input" maxlength="900" aria-label="Твоё новогоднее желание" placeholder="Напечатай своё желание..."></textarea></div>
+          <div class="typewriter">
+            <div class="typewriter-roller"></div>
+            <div class="typewriter-body"><div class="typewriter-brand">WISHES &amp; WONDERS</div><div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="typewriter-base"></div>
+          </div>
+        </div>
+        <div id="flying-envelope" class="flying-envelope hidden" aria-hidden="true">✉</div>
+        <p class="scene-label">ОДНО ЖЕЛАНИЕ МОЖЕТ ИЗМЕНИТЬ ЦЕЛЫЙ ГОД</p>
+      </section>
+
+      <div id="dialogue" class="dialogue hidden" aria-live="polite" aria-atomic="true">
+        <div class="dialogue-inner">
+          <div class="speaker-row"><span id="speaker-mark" class="speaker-mark">✦</span><span id="speaker-name">Santa-Lord</span></div>
+          <p id="dialogue-text"></p>
+          <div id="dialogue-actions" class="dialogue-actions"></div>
+        </div>
+      </div>
+
+      <div id="book-caption" class="book-caption hidden" aria-live="polite">
+        <p id="memory-text"></p>
+        <button id="next-page" class="button button--light" type="button">Перевернуть страницу <span>→</span></button>
+      </div>
+
+      <div id="wish-controls" class="wish-controls hidden">
+        <p class="privacy-note">Желание отправится Santa-Lord в Telegram. Не указывай пароли и личные данные.</p>
+        <button id="send-wish" class="button button--gold" type="button">Готово <span>✉</span></button>
+        <p id="wish-error" class="form-error" role="alert"></p>
+      </div>
+
+      <section id="personal-wish" class="personal-wish screen hidden" aria-live="polite">
+        <div class="wish-card">
+          <span class="wish-card-star">✧</span>
+          <p class="eyebrow">НЕБОЛЬШОЕ ПОСЛАНИЕ ОТ СУЛТАНА</p>
+          <h2>Для тебя, <span id="wish-name"></span></h2>
+          <p id="wish-message" class="wish-message"></p>
+          <button id="finish" class="button button--gold" type="button">Завершить путешествие <span>→</span></button>
+        </div>
+      </section>
+
+      <div id="light-flash" class="light-flash" aria-hidden="true"></div>
+      <div id="toast" class="toast" role="status"></div>
+      <footer class="footer">С ТЕПЛОМ ИЗ СЕВЕРНОЙ МАСТЕРСКОЙ <span>✧</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
